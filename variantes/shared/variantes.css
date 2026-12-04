@@ -364,3 +364,6 @@ html.vx{--ink:#121235;--night:#121235}
 .hz-still .hx.hz *{animation:none!important}
 .hz-still .hx.hz .gl-plain{display:none}
 @media (prefers-reduced-motion:reduce){.hx.hz *{animation:none!important}.hx.hz .gl-plain{display:none}}
+
+/* Démo GitHub Pages : barre A/B compacte sur mobile */
+@media (max-width:640px){.pv{right:auto;justify-content:flex-start}}

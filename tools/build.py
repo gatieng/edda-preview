@@ -35,6 +35,11 @@ for v in ('a', 'b'):
         assert n == 1, p
         open(p, 'w', encoding='utf-8').write(s)
 
+# Barre A/B : sur mobile, la règle locale l'étire sur toute la largeur (prévue pour 6 liens) ; ici 2 liens seulement
+with open(f'{OUT}/variantes/shared/variantes.css', 'a', encoding='utf-8') as css:
+    css.write('\n/* Démo GitHub Pages : barre A/B compacte sur mobile */\n'
+              '@media (max-width:640px){.pv{right:auto;justify-content:flex-start}}\n')
+
 # Vérification : chaque ressource locale référencée existe (casse exacte)
 def exists_exact(path):
     path = os.path.normpath(path)
