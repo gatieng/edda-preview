@@ -1,0 +1,66 @@
+/* =========================================================
+   Edda lifting v2 — socle commun aux deux directions
+   (reset, accessibilité, glyphes du titre, apparitions, bandeau de prévisualisation)
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:where(a,button,input,textarea,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+@view-transition{navigation:auto}
+
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--g)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;padding:10px 16px;border-radius:8px;background:var(--ink);color:#fff;font-size:.9rem;transition:top .2s}
+.skip:focus{top:12px}
+
+/* Glyphes du titre « Inspiri:ng e*cellence » (dessinés, pas de police) */
+.g-colon{display:inline-block;width:.105em;height:.394em;margin:0 .048em 0 .106em;background:linear-gradient(currentColor,currentColor) top/100% .105em no-repeat,linear-gradient(currentColor,currentColor) bottom/100% .105em no-repeat}
+.g-ast{display:inline-block;width:.39em;height:.39em;margin:0 -.008em 0 .07em;vertical-align:.116em}
+
+/* Apparitions au défilement (désactivées si mouvement réduit ou sans JS) */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.shot .rv{opacity:1!important;transform:none!important;transition:none!important}
+
+/* Rouleau de texte (survol des menus) : 2 copies empilées, la 2e est masquée aux lecteurs d'écran */
+.roll{display:inline-grid;vertical-align:top}
+.roll>span{grid-area:1/1;white-space:nowrap}
+
+/* Formulaire */
+.field{display:grid;gap:8px}
+.field label{font-size:.86rem;font-weight:500;color:var(--ink)}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:13px 14px;font-size:1rem;line-height:1.4;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:150px;resize:vertical}
+.field input:hover,.field textarea:hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.5}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.file{display:inline-flex;align-items:center;gap:10px;font-size:.92rem;font-weight:500;color:var(--ink);cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file:focus-within{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.form-note{font-size:.8rem;color:var(--ink-3);line-height:1.5}
+.form-note a{text-decoration:underline;text-underline-offset:2px}
+.form-status{font-size:.92rem;color:var(--accent);min-height:1.4em}
+
+/* Bandeau « prévisualisation » (ne fait pas partie du design) */
+.pv{position:fixed;left:16px;bottom:16px;z-index:150;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(14,14,18,.92);color:#fff;font:500 12px/1 system-ui,-apple-system,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);backdrop-filter:blur(8px)}
+.pv span{padding:0 8px 0 10px;opacity:.6;letter-spacing:.02em}
+.pv a{padding:8px 11px;border-radius:999px;transition:background .2s}
+.pv a:hover{background:rgba(255,255,255,.12)}
+.pv a[aria-current]{background:#fff;color:#0E0E12}
+@media (max-width:640px){.pv span{display:none}}
+@media print{.pv,.skip{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+}
