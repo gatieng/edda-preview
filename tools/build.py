@@ -2,7 +2,8 @@
 """Construit la démo publique EDDA (GitHub Pages) à partir du projet local, sans jamais le modifier.
 
 Usage : python3 tools/build.py /chemin/vers/edda-lifting-v2
-Copie les variantes A et B validées et leurs ressources dans ce dépôt, adapte la barre de prévisualisation
+Copie les variantes A et B validées et leurs ressources dans ce dépôt (la variante B en ligne est construite
+à partir de variantes/variante-z depuis le 2026-12-08, à la demande du client ; la variante-b locale n'est pas publiée), adapte la barre de prévisualisation
 (seulement A et B, lien vers la même page dans l'autre variante) et vérifie que chaque ressource locale
 existe avec la casse exacte (GitHub Pages distingue majuscules et minuscules, contrairement à macOS).
 """
@@ -12,9 +13,9 @@ from urllib.parse import urlsplit, unquote
 SRC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '../edda-lifting-v2')
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COPY = [('assets', 'assets'), ('variantes/shared', 'variantes/shared'),
-        ('variantes/variante-a', 'variantes/variante-a'), ('variantes/variante-b', 'variantes/variante-b')]
+        ('variantes/variante-a', 'variantes/variante-a'), ('variantes/variante-z', 'variantes/variante-b')]
 SKIP = {'ref', 'captures', '.DS_Store'}          # supports de travail, inutiles en ligne
-assert os.path.isfile(f'{SRC}/variantes/variante-b/index.html'), f'Projet introuvable : {SRC}'
+assert os.path.isfile(f'{SRC}/variantes/variante-z/index.html'), f'Projet introuvable : {SRC}'
 
 for _, dst in COPY:
     shutil.rmtree(f'{OUT}/{dst}', ignore_errors=True)
@@ -33,6 +34,8 @@ for v in ('a', 'b'):
               f'<a href="../variante-b/{f}"{cur if v == "b" else ""}>B</a></div>')
         s, n = re.subn(r'<div class="pv" role="note">.*?</div>', pv, s, count=1, flags=re.S)
         assert n == 1, p
+        s = s.replace('<title>Variante Z · ', '<title>Variante B · ', 1)   # Z est publiée sous le nom B
+        assert 'variante-z' not in s, p
         open(p, 'w', encoding='utf-8').write(s)
 
 # Barre A/B : sur mobile, la règle locale l'étire sur toute la largeur (prévue pour 6 liens) ; ici 2 liens seulement
