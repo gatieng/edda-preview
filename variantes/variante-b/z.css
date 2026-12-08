@@ -49,13 +49,7 @@ html.vx.vz{
 .vz .blk,.vz .blk:hover{background:var(--card);border:1px solid var(--hair)}
 .vz .blk-c,.vz .blk-c p{color:var(--ink-2)}
 .vz .chips li,.vz .chips li:hover{background:var(--card);border-radius:var(--r-chip);box-shadow:none}
-.vz .svc > a{display:flex;flex-direction:column;height:100%;padding:10px 10px 26px;background:var(--card);border:1px solid var(--hair);
-  border-radius:var(--r-card);transition:box-shadow .25s,transform .25s}
-.vz .svc > a::before{display:none}                                       /* le contour décalé de B ne s'applique pas à la carte */
-.vz .svc-img{border-radius:14px}
-.vz .svc-n,.vz .svc-t,.vz .svc-d,.vz .svc-more{margin-left:16px;margin-right:16px}
-.vz .svc-d{color:var(--ink-2)}
-@media (hover:hover){.vz .svc > a:hover{box-shadow:var(--lift);transform:translateY(-2px)}}
+/* « Our expertise » (accueil) : mise en forme de la variante A, sans carte (règles .vx .svc partagées) */
 
 /* Autres surfaces « mauves » de B : cartes blanches sur le fond gris */
 .vz .g6,.vz .tl-i,.vz .jo-card,.vz .jo-note,.vz .form{background:var(--card);border:1px solid var(--hair)}
