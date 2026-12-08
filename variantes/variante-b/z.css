@@ -68,12 +68,12 @@ html.vx.vz{
 .vz .sec-approach .prose > p:first-child{max-width:42ch;font-size:clamp(1.3rem,2vw,1.7rem)}   /* paragraphe d'ouverture plus long (Software Development) */
 .vz .sec-approach .prose > p:first-child + p{margin-top:0}
 .vz .sec-approach .prose > :is(.ticks > li,p):not(:first-child){font-size:1.05rem;line-height:1.6;color:var(--ink-2)}
-/* Jobs, « We are a tribe » : trois paragraphes en grand, comme l'ouverture de Who we are (le premier en gris, les suivants à l'encre) */
+/* Jobs, « We are a tribe » : trois paragraphes en grand, comme l'ouverture de Who we are (encre / gris / encre) */
 .vz #tribe .sec-head{margin-bottom:clamp(18px,2.2vw,32px)}
 .vz #tribe .prose > .ticks{display:block;max-width:42ch;font-size:clamp(1.3rem,2vw,1.7rem);font-weight:300;line-height:1.28;letter-spacing:-.022em;color:var(--ink)}
 .vz #tribe .prose > .ticks > li{padding:0}
 .vz #tribe .prose > .ticks > li + li{margin-top:.7em}
-.vz #tribe .prose > .ticks > li:first-child{color:var(--ink-2)}
+.vz #tribe .prose > .ticks > li:nth-child(2){color:var(--ink-2)}
 .vz #tribe .prose > .ticks > li::before{content:none}
 
 /* ---------- 4 bis. Offres d'emploi : une liste éditoriale, le titre en grand et un lien ---------- */
