@@ -25,6 +25,9 @@ html.vx.vz{
 /* pas de filet quand le fond change déjà (sous le hero, après un bandeau violet) ou après le récit d'ouverture */
 .vz main > :is(.ph,.sec-key,.tech,.sec-intro) + .sec:not(.sec-key):not(.sec-intro) > .wrap::before{content:none}
 .vz .sec-intro .sec-body{border-bottom-color:var(--hair)}
+/* Accueil : espace sous la bande des partenaires réduit de 70 % (219 → 66 px à 1440, 145 → 44 px à 390), sans filet */
+.vz main > .partners + .sec{padding-top:clamp(10px,2.2vw,32px)}
+.vz main > .partners + .sec:not(.sec-key):not(.sec-intro) > .wrap::before{content:none}
 
 /* ---------- 3. Titres : une étiquette discrète (carré + mot) au-dessus d'un grand titre à l'encre ---------- */
 .vz .sec-head .sec-label{display:flex;align-items:center;gap:10px;font-family:inherit;font-size:1rem;font-weight:400;font-stretch:100%;
