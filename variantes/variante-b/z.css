@@ -68,12 +68,13 @@ html.vx.vz{
 .vz .sec-approach .prose > p:first-child{max-width:42ch;font-size:clamp(1.3rem,2vw,1.7rem)}   /* paragraphe d'ouverture plus long (Software Development) */
 .vz .sec-approach .prose > p:first-child + p{margin-top:0}
 .vz .sec-approach .prose > :is(.ticks > li,p):not(:first-child){font-size:1.05rem;line-height:1.6;color:var(--ink-2)}
-/* Jobs, « We are a tribe » : les trois phrases forment un seul paragraphe en grand, comme l'ouverture de Software Development */
+/* Jobs, « We are a tribe » : trois paragraphes en grand, comme l'ouverture de Who we are (le premier en gris, les suivants à l'encre) */
 .vz #tribe .sec-head{margin-bottom:clamp(18px,2.2vw,32px)}
 .vz #tribe .prose > .ticks{display:block;max-width:42ch;font-size:clamp(1.3rem,2vw,1.7rem);font-weight:300;line-height:1.28;letter-spacing:-.022em;color:var(--ink)}
-.vz #tribe .prose > .ticks > li{display:inline;padding:0;margin:0}
+.vz #tribe .prose > .ticks > li{padding:0}
+.vz #tribe .prose > .ticks > li + li{margin-top:.7em}
+.vz #tribe .prose > .ticks > li:first-child{color:var(--ink-2)}
 .vz #tribe .prose > .ticks > li::before{content:none}
-.vz #tribe .prose > .ticks > li + li::before{content:" ";position:static;display:inline;width:auto;height:auto;background:none;-webkit-mask:none;mask:none}
 
 /* ---------- 4 bis. Offres d'emploi : une liste éditoriale, le titre en grand et un lien ---------- */
 .vz .jobs{display:block;border-top:1px solid var(--hair)}
@@ -82,6 +83,13 @@ html.vx.vz{
 .vz .job a:hover{background:none;border-color:var(--hair)}
 .vz .job-t{font-size:clamp(1.15rem,1.87vw,1.7rem);font-weight:300;line-height:1.15;letter-spacing:-.025em;transition:transform .35s cubic-bezier(.2,.75,.15,1)}
 .vz .job-d{display:none}
+/* Flèche « Arrow Right Up » (Streamline / Solar) devant chaque poste, à la hauteur des capitales du titre */
+.vz .job-t{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.42em;align-items:baseline}
+.vz .job-t::before{content:"";width:var(--cap,.7em);height:var(--cap,.7em);background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5.25 5.25 13.5 13.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M18 6H9M18 6v9'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5.25 5.25 13.5 13.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M18 6H9M18 6v9'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:background-color .25s}
+@media (hover:hover){.vz .job a:hover .job-t::before{background-color:var(--accent)}}
 .vz .job-more{margin:0;gap:10px;white-space:nowrap;color:var(--ink-2);transition:color .25s}
 .vz .job-more .ico-arrow{transition:transform .35s cubic-bezier(.2,.75,.15,1)}
 @media (hover:hover){
